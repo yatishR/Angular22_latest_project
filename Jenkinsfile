@@ -7,12 +7,11 @@ pipeline {
         disableConcurrentBuilds()
     }
 
-    environment {
-        DEPLOY_DIR = 'C:\\deploy\\angular-frontend',
-        PM2_HOME = 'C:\\ProgramData\\Jenkins\\.pm2',
-        PM2_CMD = 'C:\\Users\\MARQUESS\\AppData\\Roaming\\npm\\pm2.cmd'
-    }
-
+ environment {
+    DEPLOY_DIR = 'C:\\deploy\\angular-frontend'
+    PM2_HOME = 'C:\\ProgramData\\Jenkins\\.pm2'
+    PM2_CMD = 'C:\\Users\\MARQUESS\\AppData\\Roaming\\npm\\pm2.cmd'
+}
     stages {
         stage('Checkout') {
             steps {
