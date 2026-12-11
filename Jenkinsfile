@@ -8,7 +8,9 @@ pipeline {
     }
 
     environment {
-        DEPLOY_DIR = 'C:\\deploy\\angular-frontend'
+        DEPLOY_DIR = 'C:\\deploy\\angular-frontend',
+        PM2_HOME = 'C:\\ProgramData\\Jenkins\\.pm2',
+        PM2_CMD = 'C:\\Users\\MARQUESS\\AppData\\Roaming\\npm\\pm2.cmd'
     }
 
     stages {
@@ -33,14 +35,21 @@ pipeline {
             }
         }
 
-        stage('Deploy') {
-            steps {
-                bat '''
-                    if not exist "%DEPLOY_DIR%" mkdir "%DEPLOY_DIR%"
-                    xcopy /E /I /Y dist\\* "%DEPLOY_DIR%\\"
-                '''
-            }
-        }
+       stage('Deploy') {
+    steps {
+        bat '''
+            if not exist "%DEPLOY_DIR%" mkdir "%DEPLOY_DIR%"
+
+            xcopy /E /I /Y dist\\* "%DEPLOY_DIR%\\"
+
+            call "%PM2_CMD%" delete angular-ssr
+
+            call "%PM2_CMD%" start "%DEPLOY_DIR%\\angular22-learning\\server\\server.mjs" --name angular-ssr --cwd "%DEPLOY_DIR%\\angular22-learning"
+
+            call "%PM2_CMD%" save
+        '''
+    }
+}
     }
 
     post {
