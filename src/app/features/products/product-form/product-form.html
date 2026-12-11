@@ -1,0 +1,111 @@
+<div class="product-form-container">
+<h2>{{ isEditMode() ? 'Edit Product' : 'Create Product' }}</h2>
+
+  <form>
+
+    <div class="form-group">
+      <label>Product Name</label>
+
+      <input
+        type="text"
+        [formField]="productForm.name"
+        placeholder="Enter product name"
+        (input)="checkUnsavedChanges()"
+      />
+
+      @if (productForm.name().touched() &&
+           productForm.name().invalid()) {
+        <span class="error">
+          Product name is required and must contain at least 3 characters.
+        </span>
+      }
+    </div>
+
+    <div class="form-group">
+      <label>Description</label>
+
+      <textarea
+        [formField]="productForm.description"
+        placeholder="Enter description" (input)="checkUnsavedChanges()">
+        
+      </textarea>
+
+      @if (productForm.description().touched() &&
+           productForm.description().invalid()) {
+        <span class="error">
+          Description must contain at least 10 characters.
+        </span>
+      }
+    </div>
+
+    <div class="form-group">
+      <label>Price</label>
+
+      <input
+        type="number"
+        [formField]="productForm.price" (input)="checkUnsavedChanges()"
+      />
+    </div>
+
+    <div class="form-group">
+      <label>Category</label>
+
+      <select [formField]="productForm.category" (input)="checkUnsavedChanges()">
+        <option value="">Select Category</option>
+        <option value="Electronics">Electronics</option>
+        <option value="Clothing">Clothing</option>
+        <option value="Furniture">Furniture</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Stock</label>
+
+      <input
+        type="number"
+        [formField]="productForm.stock" (input)="checkUnsavedChanges()"
+      />
+    </div>
+    <div class="form-group">
+
+  <label>Product Image</label>
+
+  <input
+    type="file"
+    accept="image/*"
+    (change)="onImageSelected($event)"
+  />
+
+  @if (selectedImage()) {
+    <span>{{ selectedImage()?.name }}</span>
+  }
+
+</div>
+
+@if (submitError()) {
+  <p class="error">{{ submitError() }}</p>
+}
+
+<!-- <button
+  type="button"
+  (click)="submit()"
+  [disabled]="isSubmitting()"
+>
+  {{ isSubmitting() ? 'Creating...' : 'Create Product' }}
+</button> -->
+<button
+  type="button"
+  (click)="submit()"
+  [disabled]="isSubmitting()"
+>
+  {{
+    isSubmitting()
+      ? 'Saving...'
+      : isEditMode()
+        ? 'Update Product'
+        : 'Create Product'
+  }}
+</button>
+  </form>
+
+</div>

@@ -1,0 +1,168 @@
+
+<div class="filter-section">
+  <input
+    type="text"
+    placeholder="Search products..."
+    [value]="search()"
+    (input)="onSearch($any($event.target).value)"
+  />
+
+  <select
+    [value]="category()"
+    (change)="onCategoryChange($any($event.target).value)"
+  >
+    <option value="">All Categories</option>
+    <option value="Electronics">Electronics</option>
+    <option value="Clothing">Clothing</option>
+    <option value="Furniture">Furniture</option>
+  </select>
+
+  <input
+    type="number"
+    placeholder="Minimum Price"
+    (input)="onMinPriceChange($any($event.target).value)"
+  />
+
+  <input
+    type="number"
+    placeholder="Maximum Price"
+    (input)="onMaxPriceChange($any($event.target).value)"
+  />
+
+  <select
+    [value]="sort()"
+    (change)="sort.set($any($event.target).value); page.set(1); loadProducts()"
+  >
+    <option value="createdAt">Newest</option>
+    <option value="price">Price</option>
+    <option value="name">Product Name</option>
+  </select>
+
+  <select
+    [value]="order()"
+    (change)="order.set($any($event.target).value); page.set(1); loadProducts()"
+  >
+    <option value="desc">Descending</option>
+    <option value="asc">Ascending</option>
+  </select>
+
+  <button
+    type="button"
+    (click)="
+      search.set('');
+      category.set('');
+      minPrice.set(null);
+      maxPrice.set(null);
+      sort.set('createdAt');
+      order.set('desc');
+      page.set(1);
+      loadProducts()
+    "
+  >
+    Clear Filters
+  </button>
+</div>
+
+<div class="products-page">
+  <div class="page-header">
+    <div>
+      <h2>Products Management</h2>
+      <p>Manage and monitor your products</p>
+    </div>
+
+    <button class="add-btn" routerLink="/dashboard/products/create">
+      + Add Product
+    </button>
+  </div>
+
+  @if (loading()) {
+    <div class="message">Loading products...</div>
+  } @else if (error()) {
+    <div class="error-message">
+      {{ error() }}
+      <button (click)="loadProducts()">Retry</button>
+    </div>
+  } @else {
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Product Image</th>
+            <th>Product Name</th>
+            <th>Description</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (product of products(); track product._id) {
+            <tr>
+              <td>
+                @if (product.image) {
+                  <img
+                    [src]="'http://localhost:3000/uploads/products/' + product.image"
+                    [alt]="product.name"
+                    width="60"
+                    height="60"
+                    style="object-fit: cover; border-radius: 6px;"
+                  />
+                } @else {
+                  No Image
+                }
+              </td>
+
+              <td>{{ product.name }}</td>
+              <td>{{ product.description }}</td>
+              <td>{{ product.category }}</td>
+              <td>{{ product.price | currency:'INR' }}</td>
+              <td>{{ product.stock }}</td>
+
+             <td>
+  <button [routerLink]="['/dashboard/products/edit', product._id]">
+    Edit
+  </button>
+
+  <button
+  type="button"
+  (click)="deleteProduct(product._id)"
+  [disabled]="isProcessing()"
+>
+  {{ isProcessing() ? 'Processing...' : 'Delete' }}
+</button>
+</td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="7">No products found.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pagination-info">
+      Total Products: {{ total() }}
+    </div>
+  }
+</div>
+
+<div class="pagination">
+  <button
+    (click)="previousPage()"
+    [disabled]="page() <= 1 || loading()"
+  >
+    Previous
+  </button>
+
+  <span>Page {{ page() }}</span>
+
+  <button
+    (click)="nextPage()"
+    [disabled]="page() * limit() >= total() || loading()"
+  >
+    Next
+  </button>
+</div>

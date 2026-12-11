@@ -1,0 +1,75 @@
+
+<div class="dashboard-layout">
+
+  <aside class="sidebar" [class.collapsed]="!isSidebarOpen()">
+
+    <div class="logo">
+      <span class="logo-icon">E</span>
+      @if (isSidebarOpen()) {
+        <span>Enterprise</span>
+      }
+    </div>
+
+    <div class="menu-title">MAIN MENU</div>
+
+    <nav>
+      <a routerLink="/dashboard"
+         routerLinkActive="active"
+         [routerLinkActiveOptions]="{ exact: true }">
+        <span>▦</span>
+        @if (isSidebarOpen()) { <span>Dashboard</span> }
+      </a>
+
+      <a routerLink="/dashboard/products" routerLinkActive="active">
+  <span>▣</span>
+  @if (isSidebarOpen()) {
+    <span>Products</span>
+  }
+</a>
+      <!-- <a routerLink="/products" routerLinkActive="active">
+        <span>▣</span>
+        @if (isSidebarOpen()) { <span>Products</span> }
+      </a> -->
+
+      <a routerLink="/users" routerLinkActive="active">
+        <span>♙</span>
+        @if (isSidebarOpen()) { <span>Users</span> }
+      </a>
+
+      <a routerLink="/settings" routerLinkActive="active">
+        <span>⚙</span>
+        @if (isSidebarOpen()) { <span>Settings</span> }
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <a routerLink="/login">
+        <span>↪</span>
+        @if (isSidebarOpen()) { <span>Logout</span> }
+      </a>
+    </div>
+
+  </aside>
+
+  <main class="main-content">
+
+    <header class="topbar">
+      <button class="menu-toggle" (click)="toggleSidebar()">
+        ☰
+      </button>
+
+      <h3>Enterprise Dashboard</h3>
+
+      <div class="user-profile">
+        <div class="avatar">A</div>
+        <span>Admin</span>
+      </div>
+    </header>
+
+    <section class="page-content">
+      <router-outlet />
+    </section>
+
+  </main>
+
+</div>
